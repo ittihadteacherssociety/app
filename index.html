@@ -826,7 +826,7 @@
         ).join('') || '<div class="member-empty">কোনো পেমেন্ট রেকর্ড পাওয়া যায়নি</div>';
 
         const shareChipsHtml = shares.map((sh, idx) =>
-          '<span class="share-id-chip ' + (sh.Member_ID === p.Member_ID ? 'current' : '') + '">' + (idx + 1) + 'নং শেয়ার: ' + esc(sh.Member_ID) + '</span>'
+          '<span class="share-id-chip ' + (sh.Member_ID === p.Member_ID ? 'current' : '') + '">'  + esc(sh.Member_ID) + '</span>'
         ).join('');
 
         const perShareDueInfo = (dues.monthly && dues.monthly.perShare && dues.monthly.perShare.length > 1)
@@ -1926,7 +1926,7 @@
       const linkedHtml = linkedIds.map((id, idx) => {
         const lm = APP_DATA.members.find(x => x.Member_ID === id);
         return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#FAFCFE;">' +
-          '<div><b>' + (idx + 1) + 'নং শেয়ার: ' + esc(id) + '</b> — ' + esc(lm ? lm.Full_Name : '') + ' <span style="font-size:12px;color:var(--muted);">(' + money(lm ? lm.Total_Deposit : 0) + ')</span></div>' +
+          '<div><b>'  + esc(id) + '</b> — ' + esc(lm ? lm.Full_Name : '') + ' <span style="font-size:12px;color:var(--muted);">(' + money(lm ? lm.Total_Deposit : 0) + ')</span></div>' +
           (linkedIds.length > 1 ? '<button class="btn danger sm" onclick="unlinkShareId(\'' + esc(id) + '\')">আলাদা করুন</button>' : '<span class="badge ACTIVE">একক</span>') +
         '</div>';
       }).join('');
